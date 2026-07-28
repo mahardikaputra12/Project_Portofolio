@@ -38,6 +38,34 @@
 
         heroPanel.addEventListener("mouseleave", () => {
             profileImage.style.transform = "translateZ(6px)";
+
+            // Tambahan Formspree untuk form kontak
+const contactForm = document.getElementById("contact-form");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", async function(event) {
+        event.preventDefault(); 
+        
+        const data = new FormData(contactForm);
+        
+        try {
+            const response = await fetch(contactForm.action, {
+                method: contactForm.method,
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            });
+            
+            if (response.ok) {
+                alert("Pesan berhasil dikirim! Nanti gw balas ya.");
+                contactForm.reset(); 
+            } else {
+                alert("Waduh, ada masalah pas ngirim pesan.");
+            }
+        } catch (error) {
+            alert("Gagal mengirim pesan. Coba lagi nanti.");
+        }
+    });
+}
         });
     }
 });
